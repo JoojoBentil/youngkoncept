@@ -5,19 +5,94 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #F5F7F2;
+    color: #171F1B;
   }
-  
+
   body {
-    @apply bg-black text-text-body;
+    @apply bg-ivory text-charcoal font-sans antialiased selection:bg-leaf/25 selection:text-forest;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    @apply text-text-heading;
+    @apply font-serif text-forest tracking-tight;
+  }
+
+  /* WCAG 2.2 AA visible focus indicators */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline-none ring-2 ring-emerald-brand ring-offset-2 ring-offset-ivory;
+  }
+}
+
+@layer components {
+  .container-agency {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply text-xs font-sans font-semibold uppercase tracking-editorial text-emerald-dark;
+  }
+
+  .eyebrow-dark {
+    @apply text-xs font-sans font-semibold uppercase tracking-editorial text-leaf;
+  }
+
+  /* Subtle logo-inspired green hairline divider */
+  .brand-rule {
+    @apply h-0.5 w-16 bg-gradient-to-r from-forest via-emerald-brand to-leaf;
+  }
+
+  .brand-rule-dark {
+    @apply h-0.5 w-16 bg-gradient-to-r from-emerald-brand to-leaf;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-emerald-dark px-6 py-3.5 text-sm font-medium tracking-wide text-white transition-colors duration-200 hover:bg-forest focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-2;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-emerald-brand px-6 py-3.5 text-sm font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-leaf hover:text-charcoal focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-2 focus-visible:ring-offset-forest;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-forest/30 bg-transparent px-6 py-3.5 text-sm font-medium tracking-wide text-forest transition-colors duration-200 hover:border-forest hover:bg-forest hover:text-white;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-white/35 bg-transparent px-6 py-3.5 text-sm font-medium tracking-wide text-white transition-colors duration-200 hover:border-leaf hover:text-leaf;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

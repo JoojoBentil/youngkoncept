@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# keep large raw camera originals local; track web-optimised subfolders
+/public/images/*
+!/public/images/*/

@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Young Koncept — a photography, videography, and graphic design creative studio in Accra, Ghana.",
+    "Learn about Young Koncept — a photography, videography, and graphic design creative studio in London.",
   alternates: { canonical: "/about" },
 };
 
@@ -20,7 +20,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Young Koncept"
         title="Visual Storytelling Guided by Strategy and Craft"
-        description="Based in Accra, Ghana, Young Koncept unites editorial photography, cinematic videography, and refined graphic design to help individuals and organisations stand out with credibility."
+        description="Based in London, Young Koncept unites editorial photography, cinematic videography, and refined graphic design to help individuals and organisations stand out with credibility."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
       />
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
                     Young Koncept
                   </strong>{" "}
                   is an independent photography, videography, and graphic design
-                  studio based in Accra, Ghana. We deliver art-directed
+                  studio based in London. We deliver art-directed
                   portraiture, fashion and commercial shoots, cinematic event
                   and brand films, and refined visual design.
                 </p>
@@ -166,7 +166,7 @@ export default function AboutPage() {
                 cohesive aesthetic standard.
               </p>
               <p className="mt-4 text-base leading-relaxed text-charcoal-muted">
-                From our studio at Nungua Beach Road in Accra, our creative team
+                From our studio in London, our creative team
                 works directly with clients from initial brief through final
                 handover — ensuring every deliverable is polished, accurate, and
                 aligned with your objectives.

@@ -72,7 +72,7 @@ export default function AccessibilityPage() {
                   </a>
                 </li>
                 <li>Telephone: {SITE_CONFIG.phones[0].display} / {SITE_CONFIG.phones[1].display}</li>
-                <li>Address: {SITE_CONFIG.location.full}</li>
+                <li>Location: {SITE_CONFIG.location.full}</li>
               </ul>
             </div>
           </div>

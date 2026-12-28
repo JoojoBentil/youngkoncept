@@ -22,7 +22,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     summary:
       "We listen closely to define your audience, creative direction, technical specifications, and goals.",
     details:
-      "During consultation — in person at our Accra studio, by telephone, or online — we clarify project scope, mood boards, locations, deliverables, and key milestones.",
+      "During consultation — in person at our London studio, by telephone, or online — we clarify project scope, mood boards, locations, deliverables, and key milestones.",
     deliverable: "Confirmed creative & technical brief",
   },
   {

@@ -43,7 +43,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Fashion Influencer",
     service: "Editorial & Fashion Photography",
     quote:
-      "Working with YOUNG KONCEPT has been an amazing experience. They understand fashion photography like no other. The portfolio shots are editorial quality — simply the best in Accra.",
+      "Working with YOUNG KONCEPT has been an amazing experience. They understand fashion photography like no other. The portfolio shots are editorial quality — simply the best in London.",
     rating: 5,
     initials: "A",
     avatarSrc: null,

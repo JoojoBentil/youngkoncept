@@ -7,7 +7,7 @@ import QuoteForm from "@/components/QuoteForm";
 export const metadata: Metadata = {
   title: "Request a Quote",
   description:
-    "Request a tailored quotation from Young Koncept for photography, videography, or graphic design in Accra, Ghana.",
+    "Request a tailored quotation from Young Koncept for photography, videography, or graphic design in London.",
   alternates: { canonical: "/quote" },
 };
 

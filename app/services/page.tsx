@@ -8,7 +8,7 @@ import { SERVICES } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore Young Koncept's creative services in Accra, Ghana: Photography, Videography, and Graphic Design.",
+    "Explore Young Koncept's creative services in London: Photography, Videography, and Graphic Design.",
   alternates: { canonical: "/services" },
 };
 
@@ -79,15 +79,21 @@ export default function ServicesPage() {
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <Link
-                    href={`/services/${service.slug}`}
+                    href={`/book-now?service=${encodeURIComponent(service.slug)}`}
                     className="btn-primary px-5 py-3 text-sm"
                   >
-                    Explore {service.shortTitle}
+                    Book {service.shortTitle}
                     <ArrowRightIcon className="h-4 w-4" />
                   </Link>
                   <Link
-                    href={`/quote?service=${encodeURIComponent(service.title)}`}
+                    href={`/services/${service.slug}`}
                     className="btn-outline px-5 py-3 text-sm"
+                  >
+                    Explore {service.shortTitle}
+                  </Link>
+                  <Link
+                    href={`/quote?service=${encodeURIComponent(service.title)}`}
+                    className="text-sm font-semibold text-forest underline decoration-emerald-brand underline-offset-4 hover:text-emerald-dark"
                   >
                     Request a Quote
                   </Link>
@@ -110,9 +116,12 @@ export default function ServicesPage() {
             tailored to your event, brand launch, or personal milestone.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/quote" className="btn-accent">
-              Request a Custom Quotation
+            <Link href="/book-now" className="btn-accent">
+              Book a Project
               <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+            <Link href="/quote" className="btn-outline-light">
+              Request a Custom Quotation
             </Link>
             <Link href="/contact" className="btn-outline-light">
               Speak With Our Team

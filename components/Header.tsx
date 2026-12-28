@@ -73,8 +73,8 @@ export default function Header() {
 
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/quote" className="btn-accent px-5 py-2.5 text-sm">
-            Request a Quote
+          <Link href="/book-now" className="btn-accent px-5 py-2.5 text-sm">
+            Book Now
           </Link>
         </div>
 
@@ -123,7 +123,13 @@ export default function Header() {
             </ul>
 
             <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-5">
-              <Link href="/quote" className="btn-accent w-full justify-center">
+              <Link href="/book-now" className="btn-accent w-full justify-center">
+                Book Now
+              </Link>
+              <Link
+                href="/quote"
+                className="btn-outline-light w-full justify-center"
+              >
                 Request a Quote
               </Link>
               <a

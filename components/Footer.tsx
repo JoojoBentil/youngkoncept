@@ -31,7 +31,7 @@ export default function Footer() {
               {SITE_CONFIG.tagline}
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
-              A creative agency in Accra, Ghana specialising in editorial and
+              A creative agency in London specialising in editorial and
               commercial photography, cinematic videography, and refined graphic
               design.
             </p>
@@ -86,6 +86,14 @@ export default function Footer() {
               ))}
               <li>
                 <Link
+                  href="/book-now"
+                  className="font-medium text-leaf transition-colors hover:text-white"
+                >
+                  Book Now
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/quote"
                   className="text-white/75 transition-colors hover:text-leaf"
                 >
@@ -117,7 +125,7 @@ export default function Footer() {
           {/* Studio Contact Column */}
           <div className="lg:col-span-3">
             <h2 className="font-sans text-xs font-semibold uppercase tracking-editorial text-leaf">
-              Accra Studio
+              London Studio
             </h2>
             <ul className="mt-5 space-y-4 text-sm text-white/80">
               <li className="flex items-start gap-3">
@@ -158,7 +166,7 @@ export default function Footer() {
               © {currentYear} {SITE_CONFIG.name}. All rights reserved.
             </p>
             <p>
-              Accra, Ghana ·{" "}
+              London ·{" "}
               <a
                 href={SITE_CONFIG.domain}
                 className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-leaf"

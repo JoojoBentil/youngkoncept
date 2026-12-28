@@ -87,7 +87,7 @@ export default function TermsPage() {
                 >
                   {SITE_CONFIG.email}
                 </a>{" "}
-                or our studio at {SITE_CONFIG.location.full}
+                or our studio in {SITE_CONFIG.location.full}.
               </p>
             </div>
           </div>

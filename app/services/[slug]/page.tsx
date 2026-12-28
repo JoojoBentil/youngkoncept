@@ -27,7 +27,7 @@ export async function generateMetadata({
 
   return {
     title: service.title,
-    description: `${service.title} by Young Koncept in Accra, Ghana. ${service.summary}`,
+    description: `${service.title} by Young Koncept in London. ${service.summary}`,
     alternates: { canonical: `/services/${service.slug}` },
   };
 }
@@ -57,8 +57,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           { label: "Services", href: "/services" },
           { label: service.title },
         ]}
-        ctaLabel={`Request a ${service.shortTitle} Quotation`}
-        ctaHref={`/quote?service=${encodeURIComponent(service.title)}`}
+        ctaLabel={`Book ${service.shortTitle}`}
+        ctaHref={`/book-now?service=${encodeURIComponent(service.slug)}`}
       />
 
       {/* Overview & Visual */}
@@ -196,11 +196,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
           <div className="flex flex-wrap gap-4">
             <Link
-              href={`/quote?service=${encodeURIComponent(service.title)}`}
+              href={`/book-now?service=${encodeURIComponent(service.slug)}`}
               className="btn-accent"
             >
-              Request a Quotation
+              Book {service.shortTitle}
               <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+            <Link
+              href={`/quote?service=${encodeURIComponent(service.title)}`}
+              className="btn-outline-light"
+            >
+              Request a Quotation
             </Link>
             <Link href="/contact" className="btn-outline-light">
               Contact Us

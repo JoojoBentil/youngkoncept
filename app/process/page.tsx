@@ -81,7 +81,7 @@ export default function ProcessPage() {
             </h2>
             <p className="mt-3 text-base text-white/75">
               Share your requirements through our quotation form or contact our
-              Accra studio directly.
+              London studio directly.
             </p>
           </div>
           <div className="flex flex-wrap gap-4">

@@ -28,7 +28,7 @@ export const SERVICES: ServiceItem[] = [
     tagline:
       "Editorial, corporate, fashion, lifestyle, and event photography crafted with precision.",
     summary:
-      "Professional photography for corporate organisations, commercial brands, portraits, fashion editorials, families, and milestone events across Accra and beyond.",
+      "Professional photography for corporate organisations, commercial brands, portraits, fashion editorials, families, and milestone events across London and beyond.",
     description: [
       "Compelling photography shapes first impressions before a single word is read. At Young Koncept, our photography team combines technical discipline, intentional lighting, and art direction to produce imagery that elevates your personal or corporate presence.",
       "Whether documenting executive leadership, styling a fashion or beauty editorial, launching a brand campaign, or capturing weddings, graduations, and family milestones, every shoot is planned around your brief and colour-graded to an international standard.",

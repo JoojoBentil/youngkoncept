@@ -1,6 +1,8 @@
 ﻿import type { Metadata } from "next";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import {
+  ArrowRightIcon,
   InstagramIcon,
   MailIcon,
   MapPinIcon,
@@ -14,7 +16,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Young Koncept in Accra, Ghana for photography, videography, and graphic design enquiries.",
+    "Contact Young Koncept in London for photography, videography, and graphic design enquiries.",
   alternates: { canonical: "/contact" },
 };
 
@@ -23,9 +25,11 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact Us"
-        title="Speak With Our Accra Creative Studio"
+        title="Speak With Our London Creative Studio"
         description="Whether you have a quick question or want to discuss an upcoming brief, our team is reachable by form, telephone, email, or WhatsApp."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
+        ctaLabel="Start a Booking Enquiry"
+        ctaHref="/book-now"
       />
 
       <section className="section-padding bg-ivory">
@@ -74,13 +78,26 @@ export default function ContactPage() {
                   <li className="flex items-start gap-3">
                     <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-dark" />
                     <div>
-                      <p className="font-semibold text-forest">Studio Address</p>
+                      <p className="font-semibold text-forest">Location</p>
                       <p className="mt-1 leading-relaxed text-charcoal-muted">
                         {SITE_CONFIG.location.full}
                       </p>
                     </div>
                   </li>
                 </ul>
+                <div className="mt-6 border-t border-ivory-border pt-6">
+                  <p className="text-xs font-semibold uppercase tracking-editorial text-emerald-dark">
+                    Ready to Book?
+                  </p>
+                  <p className="mt-1.5 text-sm text-charcoal-muted">
+                    Submit a structured Photography, Videography, or Graphic
+                    Design project brief and receive a booking reference.
+                  </p>
+                  <Link href="/book-now" className="btn-primary mt-4 w-full">
+                    Book Now
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
 
               <div className="border border-forest bg-forest p-7 text-white">
@@ -90,7 +107,7 @@ export default function ContactPage() {
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-white/75">
                   Reach our team directly on WhatsApp for quick availability
-                  checks, booking questions, or directions to our Accra studio.
+                  checks, booking questions, or planning your session in London.
                 </p>
                 <a
                   href={SITE_CONFIG.whatsappUrl}

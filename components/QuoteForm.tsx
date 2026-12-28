@@ -247,7 +247,7 @@ export default function QuoteForm() {
               setFormData({ ...formData, telephone: e.target.value });
               if (errors.telephone) setErrors({ ...errors, telephone: "" });
             }}
-            placeholder="+233 XX XXX XXXX"
+            placeholder="+44 7XXX XXXXXX"
             className="mt-2 w-full rounded-sm border border-ivory-border bg-ivory/40 px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/70 focus:border-forest focus:bg-white"
           />
           {errors.telephone && (

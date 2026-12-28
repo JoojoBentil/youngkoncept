@@ -51,7 +51,7 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="eyebrow-dark">
-                Accra, Ghana · Creative &amp; Visual Studio
+                London · Creative &amp; Visual Studio
               </p>
               <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.1] text-white sm:text-5xl lg:text-6xl text-balance">
                 Refined Photography, Cinematic Videography &amp; Graphic Design.
@@ -64,9 +64,12 @@ export default function HomePage() {
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Link href="/services" className="btn-accent">
-                  Explore Our Services
+                <Link href="/book-now" className="btn-accent">
+                  Book Now
                   <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+                <Link href="/services" className="btn-outline-light">
+                  Explore Our Services
                 </Link>
                 <Link href="/gallery" className="btn-outline-light">
                   View Our Gallery
@@ -113,7 +116,7 @@ export default function HomePage() {
               <div aria-hidden="true" className="mt-6 h-px w-16 bg-leaf" />
               <p className="mt-6 text-base leading-relaxed text-charcoal sm:text-lg">
                 Young Koncept is an independent photography, videography, and
-                graphic design studio in Accra, Ghana. We unite visual
+                graphic design studio in London. We unite visual
                 production and refined design so individuals and organisations
                 communicate with clarity and distinction.
               </p>
@@ -189,13 +192,22 @@ export default function HomePage() {
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal-muted">
                     {service.summary}
                   </p>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-editorial text-forest transition-colors group-hover:text-emerald-dark"
-                  >
-                    Explore {service.shortTitle}
-                    <ArrowRightIcon className="h-3.5 w-3.5" />
-                  </Link>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-ivory-border pt-4">
+                    <Link
+                      href={`/book-now?service=${encodeURIComponent(service.slug)}`}
+                      className="btn-primary px-4 py-2 text-xs"
+                    >
+                      Book {service.shortTitle}
+                      <ArrowRightIcon className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-editorial text-forest transition-colors hover:text-emerald-dark"
+                    >
+                      Explore
+                      <ArrowRightIcon className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}
@@ -451,12 +463,15 @@ export default function HomePage() {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white/75 sm:text-lg">
               Share your project requirements and receive a clear, tailored
-              quotation from our Accra studio team.
+              quotation from our London studio team.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link href="/quote" className="btn-accent">
-                Request a Quotation
+              <Link href="/book-now" className="btn-accent">
+                Book Now
                 <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <Link href="/quote" className="btn-outline-light">
+                Request a Quotation
               </Link>
               <a
                 href={SITE_CONFIG.whatsappUrl}

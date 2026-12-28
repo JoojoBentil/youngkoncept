@@ -7,7 +7,7 @@ import { TESTIMONIALS } from "@/lib/testimonials";
 export const metadata: Metadata = {
   title: "Testimonials",
   description:
-    "Read verified client feedback on Young Koncept's photography, creative direction, and service delivery in Accra, Ghana.",
+    "Read verified client feedback on Young Koncept's photography, creative direction, and service delivery in London.",
   alternates: { canonical: "/testimonials" },
 };
 

@@ -35,7 +35,7 @@ export default function GalleryPage() {
             Ready to Plan Your Own Session?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-white/80">
-            Tell us about your preferred style, location, and date. Our Accra
+            Tell us about your preferred style, location, and date. Our London
             studio will prepare a clear, tailored quotation.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">

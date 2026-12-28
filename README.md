@@ -1,6 +1,6 @@
 # YOUNGKONCEPT - Photography, Videography & Communications
 
-A modern, professional website for YOUNGKONCEPT - Ghana's fastest-growing integrated Photography & Communications company.
+A modern, professional website for YOUNGKONCEPT - London's integrated Photography & Communications studio.
 
 ## 🚀 About YOUNGKONCEPT
 
@@ -94,9 +94,9 @@ Modify the `services` array to adjust descriptions, features, or add new service
 
 ## 📞 Contact Information
 
-- **Phone:** +233 247 852 210 / +233 508 316 156
+- **Phone:** +44 7751 614692 / +44 7831 807404
 - **Email:** youngkoncept@gmail.com
-- **Address:** 2nd Floor, Nungua Beach Road (Cold Store), Near Zion Prayer Ministry, Accra, Ghana
+- **Location:** London
 - **Website:** www.youngkoncept.com
 
 ## 🚀 Deployment
@@ -121,6 +121,6 @@ npm start
 
 ---
 
-**Based in Accra, Ghana 🇬🇭**
+**Based in London 🇬🇧**
 
 *"We create to inspire"*

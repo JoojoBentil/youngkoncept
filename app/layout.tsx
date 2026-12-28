@@ -21,19 +21,19 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: "YOUNG KONCEPT | Photography, Videography & Graphic Design in Accra",
+    default: "YOUNG KONCEPT | Photography, Videography & Graphic Design in London",
     template: "%s | YOUNG KONCEPT",
   },
   description: SITE_CONFIG.description,
   keywords: [
     "Young Koncept",
-    "creative agency Accra",
-    "photography Accra Ghana",
-    "studio portraits Ghana",
-    "fashion photography Accra",
-    "videography Ghana",
-    "graphic design Accra",
-    "event photography Ghana",
+    "creative agency London",
+    "photography London",
+    "studio portraits London",
+    "fashion photography London",
+    "videography London",
+    "graphic design London",
+    "event photography London",
   ],
   alternates: {
     canonical: "/",
@@ -66,10 +66,8 @@ const organizationJsonLd = {
   telephone: SITE_CONFIG.phones.map((p) => p.display),
   address: {
     "@type": "PostalAddress",
-    streetAddress:
-      "2nd Floor, Nungua Beach Road (Cold Store), Near Zion Prayer Ministry",
-    addressLocality: "Accra",
-    addressCountry: "GH",
+    addressLocality: "London",
+    addressCountry: "GB",
   },
   sameAs: [
     "https://instagram.com/youngkoncept",

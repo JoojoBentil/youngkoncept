@@ -6,23 +6,23 @@ export const SITE_CONFIG = {
   displayDomain: "www.youngkoncept.com",
   email: "youngkoncept@gmail.com",
   phones: [
-    { display: "+233 247 852 210", href: "tel:+233247852210", primary: true },
-    { display: "+233 508 316 156", href: "tel:+233508316156", primary: false },
+    { display: "+44 7751 614692", href: "tel:+447751614692", primary: true },
+    { display: "+44 7831 807404", href: "tel:+447831807404", primary: false },
   ],
-  whatsappNumber: "233247852210",
-  whatsappUrl: "https://wa.me/233247852210",
+  whatsappNumber: "447751614692",
+  whatsappUrl: "https://wa.me/447751614692",
   location: {
-    line1: "2nd Floor, Nungua Beach Road (Cold Store)",
-    line2: "Near Zion Prayer Ministry, Accra, Ghana",
-    full: "2nd Floor, Nungua Beach Road (Cold Store), Near Zion Prayer Ministry, Accra, Ghana.",
-    city: "Accra",
-    country: "Ghana",
+    line1: "London",
+    line2: "United Kingdom",
+    full: "London",
+    city: "London",
+    country: "United Kingdom",
   },
   socials: [
     {
       name: "WhatsApp",
-      href: "https://wa.me/233247852210",
-      handle: "+233 247 852 210",
+      href: "https://wa.me/447751614692",
+      handle: "+44 7751 614692",
     },
     {
       name: "Instagram",
@@ -36,7 +36,7 @@ export const SITE_CONFIG = {
     },
   ],
   description:
-    "Young Koncept is a creative agency in Accra, Ghana specialising in editorial and commercial photography, cinematic videography, and refined graphic design. CREATIVITY · QUALITY · EXCELLENCE.",
+    "Young Koncept is a creative agency in London specialising in editorial and commercial photography, cinematic videography, and refined graphic design. CREATIVITY · QUALITY · EXCELLENCE.",
 } as const;
 
 export const MAIN_NAV_LINKS = [

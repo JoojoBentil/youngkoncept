@@ -30,8 +30,8 @@ export default function PrivacyPolicyPage() {
                 1. Who We Are
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-charcoal sm:text-base">
-                This website is operated by {SITE_CONFIG.name}, located at{" "}
-                {SITE_CONFIG.location.full} You can reach us regarding privacy
+                This website is operated by {SITE_CONFIG.name}, located in{" "}
+                {SITE_CONFIG.location.full}. You can reach us regarding privacy
                 matters at{" "}
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}

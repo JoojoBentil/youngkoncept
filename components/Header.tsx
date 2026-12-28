@@ -73,6 +73,17 @@ export default function Header() {
 
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 lg:flex">
+          <Link
+            href="/admin/bookings"
+            aria-current={isActive("/admin") ? "page" : undefined}
+            className={`px-3 py-2 text-sm font-medium transition-colors duration-200 focus-visible:ring-offset-forest ${
+              isActive("/admin")
+                ? "text-leaf"
+                : "text-white/75 hover:text-leaf"
+            }`}
+          >
+            Admin
+          </Link>
           <Link href="/book-now" className="btn-accent px-5 py-2.5 text-sm">
             Book Now
           </Link>
@@ -131,6 +142,12 @@ export default function Header() {
                 className="btn-outline-light w-full justify-center"
               >
                 Request a Quote
+              </Link>
+              <Link
+                href="/admin/bookings"
+                className="btn-outline-light w-full justify-center"
+              >
+                Admin Dashboard
               </Link>
               <a
                 href={SITE_CONFIG.whatsappUrl}

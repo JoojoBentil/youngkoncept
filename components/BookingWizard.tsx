@@ -444,8 +444,17 @@ export default function BookingWizard() {
   // -------------------------------------------------------------------------
   // MULTI-STEP WIZARD
   // -------------------------------------------------------------------------
+  const nextStepLabel =
+    step === 1
+      ? selectedService
+        ? `Continue with ${getBookingServiceTitle(selectedService)}`
+        : "Select a Service to Continue"
+      : step === 2
+      ? "Continue to Project Brief"
+      : "Continue to Review";
+
   return (
-    <div ref={wizardTopRef} className="space-y-8">
+    <div ref={wizardTopRef} className="space-y-8 pb-24 sm:pb-0">
       {/* Progress Indicator */}
       <nav aria-label="Booking steps" className="rounded-xl border border-ivory-border bg-white p-5 shadow-card sm:p-6">
         <ol className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -486,6 +495,7 @@ export default function BookingWizard() {
 
       {/* Main Form Card */}
       <form
+        id="booking-enquiry-form"
         onSubmit={handleSubmit}
         noValidate
         className="rounded-xl border border-ivory-border bg-white p-6 shadow-card sm:p-10"
@@ -1837,16 +1847,16 @@ export default function BookingWizard() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="btn-primary w-full sm:w-auto"
+                className="btn-primary w-full py-4 text-base font-semibold shadow-editorial sm:w-auto sm:py-3.5 sm:text-sm"
               >
-                Continue
+                {nextStepLabel}
                 <ArrowRightIcon className="h-4 w-4" />
               </button>
             ) : (
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="btn-primary w-full py-4 text-base font-semibold shadow-editorial disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:py-3.5 sm:text-sm"
               >
                 {submitting
                   ? "Submitting Booking Enquiry..."
@@ -1857,6 +1867,54 @@ export default function BookingWizard() {
           </div>
         </div>
       </form>
+
+      {/* Sticky Mobile Action Bar — keeps Continue / Submit always visible on small screens */}
+      <div
+        role="region"
+        aria-label="Booking step actions"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-forest/15 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(7,92,59,0.14)] backdrop-blur-md sm:hidden"
+      >
+        <div className="mx-auto flex max-w-lg items-center gap-3">
+          {step > 1 && (
+            <button
+              type="button"
+              onClick={handleBack}
+              disabled={submitting}
+              className="btn-outline shrink-0 px-4 py-3.5 text-sm font-semibold"
+            >
+              Back
+            </button>
+          )}
+          {step < 4 ? (
+            <button
+              type="button"
+              onClick={handleNext}
+              className={`inline-flex flex-1 items-center justify-center gap-2 rounded-sm px-5 py-3.5 text-sm font-semibold tracking-wide transition-colors ${
+                step === 1 && !selectedService
+                  ? "bg-forest/75 text-white"
+                  : "bg-forest text-white shadow-md hover:bg-emerald-dark"
+              }`}
+            >
+              <span>{nextStepLabel}</span>
+              <ArrowRightIcon className="h-4 w-4 shrink-0 text-leaf" />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              form="booking-enquiry-form"
+              disabled={submitting}
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm bg-forest px-5 py-3.5 text-sm font-semibold tracking-wide text-white shadow-md transition-colors hover:bg-emerald-dark disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <span>
+                {submitting ? "Submitting Enquiry..." : "Submit Booking Enquiry"}
+              </span>
+              {!submitting && (
+                <ArrowRightIcon className="h-4 w-4 shrink-0 text-leaf" />
+              )}
+            </button>
+          )}
+        </div>
+      </div>
 
       {/* Studio Contact Strip */}
       <div className="rounded-xl border border-ivory-border bg-white p-6 shadow-card sm:p-8">

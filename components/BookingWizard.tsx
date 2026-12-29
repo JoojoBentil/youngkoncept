@@ -444,6 +444,58 @@ export default function BookingWizard() {
   // -------------------------------------------------------------------------
   // MULTI-STEP WIZARD
   // -------------------------------------------------------------------------
+  const buildWhatsAppBookingUrl = (referenceCode?: string) => {
+    const serviceTitle = selectedService
+      ? getBookingServiceTitle(selectedService)
+      : "Creative Project";
+    const lines: string[] = [
+      `Hello YOUNG KONCEPT, I would like to make a ${serviceTitle} booking enquiry.`,
+    ];
+
+    if (referenceCode) {
+      lines.push(`Booking Reference: ${referenceCode}`);
+    }
+
+    lines.push("", `Service: ${serviceTitle}`);
+
+    if (customer.fullName.trim()) lines.push(`Full Name: ${customer.fullName.trim()}`);
+    if (customer.email.trim()) lines.push(`Email: ${customer.email.trim()}`);
+    if (customer.phone.trim()) lines.push(`Phone: ${customer.phone.trim()}`);
+    if (customer.companyOrganisation.trim()) {
+      lines.push(`Company / Organisation: ${customer.companyOrganisation.trim()}`);
+    }
+    if (customer.city.trim() || customer.country.trim()) {
+      lines.push(
+        `Location: ${[customer.city.trim(), customer.country.trim()]
+          .filter(Boolean)
+          .join(", ")}`
+      );
+    }
+
+    if (selectedService) {
+      const reqEntries = Object.entries(getActiveRequirements()).filter(
+        ([, val]) => Boolean(val && val.trim())
+      );
+      if (reqEntries.length > 0) {
+        lines.push("", "Project Requirements:");
+        for (const [key, val] of reqEntries) {
+          const label = key
+            .replace(/([A-Z])/g, " $1")
+            .replace(/^./, (c) => c.toUpperCase());
+          lines.push(`- ${label}: ${val.trim()}`);
+        }
+      }
+    }
+
+    if (referenceFile) {
+      lines.push(`- Reference File: ${referenceFile.name} (I can share this in chat)`);
+    }
+
+    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
+  };
+
   const nextStepLabel =
     step === 1
       ? selectedService
@@ -455,6 +507,37 @@ export default function BookingWizard() {
 
   return (
     <div ref={wizardTopRef} className="space-y-8 pb-24 sm:pb-0">
+      {/* Quick WhatsApp Booking Option */}
+      <div className="flex flex-col justify-between gap-4 rounded-xl border border-emerald-brand/30 bg-forest px-5 py-4 text-white shadow-card sm:flex-row sm:items-center sm:px-6">
+        <div className="flex items-start gap-3 sm:items-center">
+          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-leaf sm:mt-0">
+            <WhatsAppIcon className="h-5 w-5" />
+          </span>
+          <div>
+            <p className="text-sm font-semibold text-white">
+              Prefer to Book Directly on WhatsApp?
+            </p>
+            <p className="text-xs text-white/80">
+              Complete the form below for a tracked booking reference, or send
+              your{" "}
+              {selectedService
+                ? `${getBookingServiceTitle(selectedService)} `
+                : ""}
+              booking straight to our London team on WhatsApp.
+            </p>
+          </div>
+        </div>
+        <a
+          href={buildWhatsAppBookingUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-accent shrink-0 px-4 py-2.5 text-xs"
+        >
+          <WhatsAppIcon className="h-4 w-4" />
+          Book via WhatsApp
+        </a>
+      </div>
+
       {/* Progress Indicator */}
       <nav aria-label="Booking steps" className="rounded-xl border border-ivory-border bg-white p-5 shadow-card sm:p-6">
         <ol className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -1853,16 +1936,27 @@ export default function BookingWizard() {
                 <ArrowRightIcon className="h-4 w-4" />
               </button>
             ) : (
-              <button
-                type="submit"
-                disabled={submitting}
-                className="btn-primary w-full py-4 text-base font-semibold shadow-editorial disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:py-3.5 sm:text-sm"
-              >
-                {submitting
-                  ? "Submitting Booking Enquiry..."
-                  : "Submit Booking Enquiry"}
-                {!submitting && <ArrowRightIcon className="h-4 w-4" />}
-              </button>
+              <>
+                <a
+                  href={buildWhatsAppBookingUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline w-full py-3.5 text-sm font-semibold sm:w-auto"
+                >
+                  <WhatsAppIcon className="h-4 w-4 text-emerald-dark" />
+                  Book via WhatsApp
+                </a>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-primary w-full py-4 text-base font-semibold shadow-editorial disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:py-3.5 sm:text-sm"
+                >
+                  {submitting
+                    ? "Submitting Booking Enquiry..."
+                    : "Submit Booking Enquiry"}
+                  {!submitting && <ArrowRightIcon className="h-4 w-4" />}
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -1945,13 +2039,13 @@ export default function BookingWizard() {
               {SITE_CONFIG.email}
             </a>
             <a
-              href={SITE_CONFIG.whatsappUrl}
+              href={buildWhatsAppBookingUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline px-4 py-2.5 text-xs"
             >
               <WhatsAppIcon className="h-4 w-4 text-emerald-dark" />
-              WhatsApp Studio
+              Book via WhatsApp
             </a>
           </div>
         </div>

@@ -3,9 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   serverExternalPackages: ["pg"],
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Serve color-calibrated sRGB (4:4:4 MozJPEG) studio masters directly so
+    // Vercel's image proxy never strips ICC profiles or double-compresses to AVIF.
+    unoptimized: true,
   },
 };
 
